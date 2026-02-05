@@ -1,0 +1,31 @@
+<div class="container">
+  <header class="header">
+    <div class="header-content">
+      <h1>📋 Package Inclusions</h1>
+      <button class="btn-back" (click)="goBack()">← Back to Search</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading inclusions...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage" class="inclusions-card">
+      <div class="card-header">
+        <h2>Package #{{ packageId }} - Inclusions</h2>
+      </div>
+      <div class="card-body">
+        <p class="inclusions-text">{{ inclusions }}</p>
+      </div>
+      <div class="card-footer">
+        <button class="btn-primary" (click)="goBack()">Back to Packages</button>
+      </div>
+    </div>
+  </div>
+</div>

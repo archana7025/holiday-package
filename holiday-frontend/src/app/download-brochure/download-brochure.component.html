@@ -1,0 +1,79 @@
+<div class="container">
+  <header class="header">
+    <div class="header-content">
+      <h1>📄 Download Brochure</h1>
+      <button class="btn-back" (click)="goBack()">← Back to Search</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading package details...</p>
+    </div>
+
+    <div *ngIf="errorMessage && !isLoading" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && package" class="brochure-card">
+      <div class="card-header">
+        <h2>{{ package.name }}</h2>
+        <span class="package-id">#{{ package.id }}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="package-description">{{ package.description }}</p>
+
+        <div class="package-details">
+          <div class="detail-section">
+            <h3>📋 Inclusions</h3>
+            <div class="tags">
+              <span *ngFor="let inclusion of getInclusions()" class="tag tag-inclusion">
+                {{ inclusion }}
+              </span>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>🎯 Activities</h3>
+            <div class="tags">
+              <span *ngFor="let activity of getActivities()" class="tag tag-activity">
+                {{ activity }}
+              </span>
+              <span *ngIf="getActivities().length === 0" class="no-items">
+                No activities
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="downloadSuccess" class="success-banner">
+          ✅ Brochure downloaded successfully! Check your downloads folder.
+        </div>
+
+        <div class="download-section">
+          <div class="download-info">
+            <div class="icon">📥</div>
+            <div class="text">
+              <h3>Download PDF Brochure</h3>
+              <p>Get detailed information about this holiday package in PDF format.</p>
+            </div>
+          </div>
+
+          <button 
+            class="btn-download" 
+            (click)="downloadBrochure()"
+            [disabled]="isDownloading">
+            <span *ngIf="!isDownloading">⬇️ Download Brochure</span>
+            <span *ngIf="isDownloading">⏳ Downloading...</span>
+          </button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-secondary" (click)="goBack()">Back to Packages</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

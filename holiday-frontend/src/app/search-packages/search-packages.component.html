@@ -1,0 +1,88 @@
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1>🏖️ Holiday Packages</h1>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery" 
+        (keyup.enter)="onSearch()"
+        placeholder="Search packages by name, description, or activities..."
+        class="search-input">
+      <button class="btn-search" (click)="onSearch()">Search</button>
+      <button class="btn-clear" (click)="clearSearch()" *ngIf="searchQuery">Clear</button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading packages...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-banner">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Packages Grid -->
+  <div class="packages-grid" *ngIf="!isLoading && !errorMessage">
+    <div *ngIf="packages.length === 0" class="no-results">
+      <p>No packages found. Try a different search term.</p>
+    </div>
+
+    <div *ngFor="let package of packages" class="package-card">
+      <div class="package-header">
+        <h2>{{ package.name }}</h2>
+        <span class="package-id">#{{ package.id }}</span>
+      </div>
+
+      <p class="package-description">{{ package.description }}</p>
+
+      <div class="package-details">
+        <div class="detail-section">
+          <h3>📋 Inclusions</h3>
+          <div class="tags">
+            <span *ngFor="let inclusion of getInclusions(package)" class="tag tag-inclusion">
+              {{ inclusion }}
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>🎯 Activities</h3>
+          <div class="tags">
+            <span *ngFor="let activity of getActivities(package)" class="tag tag-activity">
+              {{ activity }}
+            </span>
+            <span *ngIf="getActivities(package).length === 0" class="no-items">
+              No activities
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="package-actions">
+        <button class="btn-action btn-primary" (click)="viewInclusions(package.id)">
+          View Details
+        </button>
+        <button 
+          class="btn-action btn-warning" 
+          (click)="removeActivities(package.id)"
+          [disabled]="getActivities(package).length === 0">
+          Remove Activity
+        </button>
+        <button class="btn-action btn-success" (click)="downloadBrochure(package.id)">
+          Download Brochure
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

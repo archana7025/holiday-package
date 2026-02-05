@@ -1,0 +1,74 @@
+<div class="container">
+  <header class="header">
+    <div class="header-content">
+      <h1>🗑️ Remove Activity</h1>
+      <button class="btn-back" (click)="goBack()">← Back to Search</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading package details...</p>
+    </div>
+
+    <div *ngIf="errorMessage && !isLoading" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && package" class="remove-card">
+      <div class="card-header">
+        <h2>{{ package.name }}</h2>
+        <span class="package-id">#{{ package.id }}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="package-description">{{ package.description }}</p>
+
+        <div *ngIf="activities.length === 0" class="no-activities">
+          <p>⚠️ No activities available to remove from this package.</p>
+          <button class="btn-primary" (click)="goBack()">Back to Packages</button>
+        </div>
+
+        <div *ngIf="activities.length > 0">
+          <div class="form-group">
+            <label for="activity">Select Activity to Remove:</label>
+            <select 
+              id="activity"
+              [(ngModel)]="selectedActivity" 
+              class="activity-select"
+              [disabled]="isRemoving">
+              <option *ngFor="let activity of activities" [value]="activity">
+                {{ activity }}
+              </option>
+            </select>
+          </div>
+
+          <div class="current-activities">
+            <h3>Current Activities:</h3>
+            <div class="activity-list">
+              <span *ngFor="let activity of activities" class="activity-tag">
+                {{ activity }}
+              </span>
+            </div>
+          </div>
+
+          <div *ngIf="successMessage" class="success-banner">
+            {{ successMessage }}
+          </div>
+
+          <div class="action-buttons">
+            <button 
+              class="btn-danger" 
+              (click)="removeActivity()"
+              [disabled]="isRemoving || !selectedActivity">
+              <span *ngIf="!isRemoving">Remove Activity</span>
+              <span *ngIf="isRemoving">Removing...</span>
+            </button>
+            <button class="btn-secondary" (click)="goBack()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
